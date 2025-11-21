@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-display antialiased;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* Note: removed a global transform/perspective applied to all elements
+     because it creates a containing block which breaks `position: fixed`.
+     If you need to force GPU acceleration for specific elements, add
+     a dedicated utility class and apply it only where necessary. */
+
+  /* Optimize animations for performance */
+  @media (prefers-reduced-motion: no-preference) {
+    * {
+      will-change: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .glassmorphic {
+    @apply bg-white/80 backdrop-blur-lg border border-white/20;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-green-dark to-green-light bg-clip-text text-transparent;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-card;
+  }
+  
+  @keyframes float-orb-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(50px, -30px) scale(1.1); }
+  }
+
+  @keyframes float-orb-2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-50px, 30px) scale(1.1); }
+  }
+
+  .animate-float-orb-1 {
+    animation: float-orb-1 20s ease-in-out infinite;
+  }
+
+  .animate-float-orb-2 {
+    animation: float-orb-2 25s ease-in-out infinite;
+  }
+
+  @keyframes gradient {
+    0%, 100% { 
+      background-position: 0% 50%;
+      opacity: 0.3;
+    }
+    50% { 
+      background-position: 100% 50%;
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes gradient-reverse {
+    0%, 100% { 
+      background-position: 100% 50%;
+      opacity: 0.3;
+    }
+    50% { 
+      background-position: 0% 50%;
+      opacity: 0.5;
+    }
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 15s ease infinite;
+  }
+
+  .animate-gradient-reverse {
+    background-size: 200% 200%;
+    animation: gradient-reverse 20s ease infinite;
+  }
+}
